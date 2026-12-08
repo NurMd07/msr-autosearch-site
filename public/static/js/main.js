@@ -21,10 +21,9 @@ let bt4 = document.querySelector("#bt4");
 let number = document.querySelector("#number");
 
 let defaultz = document.querySelector(".defaultz");
+const MAX_SEARCH_DELAY = 4 * 1000;
 let defaultDelay = 4 * 1000;
- let randomarr = [
-    15100, 16200, 17000, 18600, 19400, 20100, 21000
-  ];
+let randomarr = [1000, 1500, 2000, 2500, 3000, 3500, 4000];
 
 delayinfo.addEventListener("click", () => {
   bt6.click();
@@ -139,8 +138,8 @@ msave.addEventListener("click", () => {
   if (mvalue == null || isNaN(mvalue)) {
     alert("Please Enter a Value");
     return;
-  } else if (mvalue > 20 || mvalue < 1) {
-    alert("Please Enter a Value Between 1.0-20");
+  } else if (mvalue > MAX_SEARCH_DELAY / 1000 || mvalue < 1) {
+    alert("Please Enter a Value Between 1.0-4");
     return;
   }
   localStorage.setItem("delaycat", "menual");
@@ -154,7 +153,11 @@ msave.addEventListener("click", () => {
   }, 2000);
 });
 if (localStorage.getItem("delaycat") == "menual") {
-  minput.value = localStorage.getItem("delay") / 1000;
+  const savedDelay = Number(localStorage.getItem("delay"));
+  if (Number.isFinite(savedDelay) && savedDelay > MAX_SEARCH_DELAY) {
+    localStorage.setItem("delay", MAX_SEARCH_DELAY);
+  }
+  minput.value = Math.min(savedDelay, MAX_SEARCH_DELAY) / 1000;
 } else {
   minput.value = 1.0;
 }

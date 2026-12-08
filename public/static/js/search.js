@@ -8,6 +8,7 @@ function wait(milliseconds) {
   return new Promise((resolve) => {
     let timerId;
     let delayId;
+    milliseconds = Math.min(milliseconds, MAX_SEARCH_DELAY);
 
     const finish = () => {
       clearTimeout(timerId);
@@ -17,7 +18,7 @@ function wait(milliseconds) {
       resolve();
     };
 
-    timerId = setTimeout(finish, milliseconds + 2000);
+    timerId = setTimeout(finish, milliseconds);
 
     try {
       if (typeof Worker === "undefined") {
@@ -60,10 +61,10 @@ function getSearchDelay() {
 
   if (delayCategory === "menual") {
     const manualDelay = Number(localStorage.getItem("delay"));
-    if (!Number.isFinite(manualDelay) || manualDelay < 1000 || manualDelay > 20000) {
-      throw new Error("Manual delay must be between 1 and 20 seconds.");
+    if (!Number.isFinite(manualDelay) || manualDelay < 1000) {
+      throw new Error("Manual delay must be between 1 and 4 seconds.");
     }
-    return manualDelay;
+    return Math.min(manualDelay, MAX_SEARCH_DELAY);
   }
 
   return defaultDelay;
