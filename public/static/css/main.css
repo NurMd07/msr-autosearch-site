@@ -632,17 +632,22 @@ body#container1 {
   margin-top: 1em;
 }
 
-.bt1 {
- 
-
+.start-control {
   grid-column: 2;
   grid-row: 1;
+  position: relative;
   justify-self: center;
+  width: 8.25rem;
+}
+
+.bt1 {
   position: relative;
 
   min-height: 3.15rem;
   margin: 0 !important;
   padding-inline: 2rem !important;
+  width: 100% !important;
+  min-width: 8.25rem;
   border: 0;
   border-radius: 0.8rem;
   background: #0878c9;
@@ -651,6 +656,38 @@ body#container1 {
   width: auto !important;
   font-weight: 700;
   transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.terminate-search {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1.5rem);
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0.35rem;
+  background: #475569;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(71, 85, 105, 0.24);
+}
+
+.terminate-search[hidden] {
+  display: none;
+}
+
+.terminate-search:hover,
+.terminate-search:focus-visible {
+  background: #334155;
+  color: #fff;
+}
+
+.terminate-search:focus-visible {
+  outline: 3px solid rgba(71, 85, 105, 0.32);
+  outline-offset: 3px;
 }
 
 .bt1:hover {
@@ -857,6 +894,25 @@ body#container1 {
   font-size: 0.68rem;
   font-weight: 500;
   white-space: nowrap;
+}
+
+.random-crown {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.3rem;
+  z-index: 1;
+  width: 0.6rem;
+  height: 0.6rem;
+  color: #e0a800;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  transition: color 0.18s ease, filter 0.18s ease;
+  pointer-events: none;
+}
+
+#btnradio2:checked + .p2 .random-crown {
+  color: #fff176;
+  filter: drop-shadow(0 0 3px rgba(255, 241, 118, 0.9));
 }
 
 .menual {
@@ -1211,15 +1267,29 @@ body#container1 {
   }
 
   .bt1 {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
     left: 8px;
     margin-top: 0.75rem !important;
     margin-bottom: 1rem !important;
     min-height: 2.5rem;
     padding: 0.35rem 1.25rem !important;
     font-size: 0.9rem !important;
+  }
+
+  .start-control {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 6.5rem;
+  }
+
+  .bt1 {
+    min-width: 6.5rem;
+  }
+
+  .terminate-search {
+    left: calc(100% + 2rem);
+    top: calc(50% - 0.1rem);
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .eta {

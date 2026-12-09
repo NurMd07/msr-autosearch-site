@@ -1,4 +1,7 @@
 let searchInProgress = false;
+let searchCancelled = false;
+let activeSearchTab;
+let cancelCurrentWait;
 const delayWorkerUrl = new URL("delay-worker.js", document.currentScript.src);
 let delayWorker;
 let nextDelayId = 0;
@@ -7,21 +10,27 @@ const pendingDelayWaits = new Map();
 function wait(milliseconds) {
   return new Promise((resolve) => {
     let timerId;
+    let fallbackTimerId;
     let delayId;
 
     const finish = () => {
       clearTimeout(timerId);
+      clearTimeout(fallbackTimerId);
       if (delayId !== undefined) {
         pendingDelayWaits.delete(delayId);
+      }
+      if (cancelCurrentWait === finish) {
+        cancelCurrentWait = undefined;
       }
       resolve();
     };
 
+    cancelCurrentWait = finish;
     timerId = setTimeout(finish, milliseconds + 2000);
 
     try {
       if (typeof Worker === "undefined") {
-        setTimeout(finish, milliseconds);
+        fallbackTimerId = setTimeout(finish, milliseconds);
         return;
       }
 
@@ -46,7 +55,7 @@ function wait(milliseconds) {
       delayWorker.postMessage({ id: delayId, milliseconds });
     } catch (error) {
       console.error("Could not start search delay worker:", error);
-      setTimeout(finish, milliseconds);
+      fallbackTimerId = setTimeout(finish, milliseconds);
     }
   });
 }
@@ -69,6 +78,20 @@ function getSearchDelay() {
   return defaultDelay;
 }
 
+function terminateSearches() {
+  if (!searchInProgress) {
+    return;
+  }
+
+  searchCancelled = true;
+  if (activeSearchTab && !activeSearchTab.closed) {
+    activeSearchTab.close();
+  }
+  cancelCurrentWait?.();
+}
+
+document.querySelector(".terminate-search").addEventListener("click", terminateSearches);
+
 async function multipleSearch() {
   if (searchInProgress) {
     return;
@@ -81,11 +104,14 @@ async function multipleSearch() {
   }
 
   searchInProgress = true;
+  searchCancelled = false;
   const startButton = document.querySelector(".bt1");
+  const terminateButton = document.querySelector(".terminate-search");
   const startButtonLabel = startButton.textContent;
   startButton.disabled = true;
   startButton.textContent = "Running";
   startButton.classList.add("is-running");
+  terminateButton.hidden = false;
 
   try {
     if (!isdefault) {
@@ -124,12 +150,20 @@ async function multipleSearch() {
       return;
     }
 
+    if (searchCancelled) {
+      return;
+    }
+
     const searches = Array.from({ length: searchCount }, () => {
       const index = Math.floor(Math.random() * searchTerms.length);
       return searchTerms[index];
     });
 
     for (const searchTerm of searches) {
+      if (searchCancelled) {
+        return;
+      }
+
       let delay;
       try {
         delay = getSearchDelay();
@@ -147,8 +181,16 @@ async function multipleSearch() {
         return;
       }
 
+      activeSearchTab = tab;
       await wait(delay);
-      tab.close();
+      activeSearchTab = undefined;
+      if (!searchCancelled) {
+        tab.close();
+      }
+    }
+
+    if (searchCancelled) {
+      return;
     }
 
     bt2.click();
@@ -157,5 +199,8 @@ async function multipleSearch() {
     startButton.disabled = false;
     startButton.textContent = startButtonLabel;
     startButton.classList.remove("is-running");
+    terminateButton.hidden = true;
+    activeSearchTab = undefined;
+    cancelCurrentWait = undefined;
   }
 }

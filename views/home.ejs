@@ -135,7 +135,8 @@
    
     <div class="inp-group2" style="position: relative">
     
-    <button
+    <div class="start-control">
+      <button
         title="start multiple searches"
         onclick="multipleSearch()"
         style="letter-spacing: 1px"
@@ -143,6 +144,25 @@
       >
         Start
       </button>
+      <button
+        type="button"
+        class="btn terminate-search"
+        aria-label="Terminate searches"
+        title="Terminate searches"
+        hidden
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="10" height="10" rx="1" />
+        </svg>
+      </button>
+    </div>
       <span class="eta"></span>
       
       <span class="text-muted infosearch">
@@ -239,7 +259,19 @@
             class="btn btn-sm btn-outline-danger p2 "
             style="position: relative"
             for="btnradio2"
-            >Random<span
+          >
+            <svg
+              class="random-crown"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M1.5 5.5 5 8l3-5 3 5 3.5-2.5L13 13H3L1.5 5.5Z" />
+              <circle cx="1.5" cy="4.5" r="1" />
+              <circle cx="8" cy="2.5" r="1" />
+              <circle cx="14.5" cy="4.5" r="1" />
+            </svg>
+            Random<span
               class="random px-1"
               style="
                 position: absolute;
@@ -249,9 +281,9 @@
                 border-radius: 0.3em;
                 background-color: rgba(0, 0, 0, 0.7);
               "
-              >15.1–21 sec</span
-            ></label
-          >
+              >15–21 sec</span
+            >
+          </label>
 
           <input
             type="radio"
@@ -287,7 +319,11 @@
       </div>
     </div>
     <div id="container" class="container footer micro1">
-      <a href="https://rewards.bing.com" class="btn btn-secondary msw1"
+      <a
+        href="https://rewards.bing.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary msw1"
         >Go To<b> Microsoft | Rewards</b>
         <?xml version="1.0" encoding="utf-8"?>
         <!-- Generator: Adobe Illustrator 19.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
