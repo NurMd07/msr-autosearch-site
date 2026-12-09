@@ -2,7 +2,7 @@ let searchInProgress = false;
 let searchCancelled = false;
 let activeSearchTab;
 let cancelCurrentWait;
-const delayWorkerUrl = new URL("delay-worker.js", document.currentScript.src);
+const delayWorkerUrl = new URL("delay-worker.v2.js", document.currentScript.src);
 let delayWorker;
 let nextDelayId = 0;
 const pendingDelayWaits = new Map();
