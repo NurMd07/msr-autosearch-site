@@ -2,7 +2,7 @@ let searchInProgress = false;
 let searchCancelled = false;
 let activeSearchTab;
 let cancelCurrentWait;
-const delayWorkerUrl = new URL("delay-worker.v2.js", document.currentScript.src);
+const delayWorkerUrl = new URL("delay-worker.v3.js", document.currentScript.src);
 let delayWorker;
 let nextDelayId = 0;
 const pendingDelayWaits = new Map();
@@ -106,10 +106,13 @@ async function multipleSearch() {
   searchInProgress = true;
   searchCancelled = false;
   const startButton = document.querySelector(".bt1");
+  const startButtonLabel = startButton.querySelector(".start-button-label");
+  const searchProgress = document.querySelector(".search-progress");
   const terminateButton = document.querySelector(".terminate-search");
-  const startButtonLabel = startButton.textContent;
+  const initialButtonLabel = startButtonLabel.textContent;
   startButton.disabled = true;
-  startButton.textContent = "Running";
+  startButtonLabel.textContent = "Running";
+  searchProgress.hidden = false;
   startButton.classList.add("is-running");
   terminateButton.hidden = false;
 
@@ -159,10 +162,12 @@ async function multipleSearch() {
       return searchTerms[index];
     });
 
-    for (const searchTerm of searches) {
+    for (const [searchIndex, searchTerm] of searches.entries()) {
       if (searchCancelled) {
         return;
       }
+
+      searchProgress.textContent = `${searchIndex + 1}/${searchCount}`;
 
       let delay;
       try {
@@ -182,10 +187,15 @@ async function multipleSearch() {
       }
 
       activeSearchTab = tab;
-      await wait(delay);
+      const tabLifetime = isAndroid && delay > 9000 ? 9000 : delay;
+      await wait(tabLifetime);
       activeSearchTab = undefined;
       if (!searchCancelled) {
         tab.close();
+      }
+
+      if (!searchCancelled && tabLifetime < delay) {
+        await wait(delay - tabLifetime);
       }
     }
 
@@ -197,7 +207,9 @@ async function multipleSearch() {
   } finally {
     searchInProgress = false;
     startButton.disabled = false;
-    startButton.textContent = startButtonLabel;
+    startButtonLabel.textContent = initialButtonLabel;
+    searchProgress.hidden = true;
+    searchProgress.textContent = "";
     startButton.classList.remove("is-running");
     terminateButton.hidden = true;
     activeSearchTab = undefined;

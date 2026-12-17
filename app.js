@@ -6,11 +6,13 @@ const data = require("./public/data/words.json");
 const dotenv = require("dotenv");
 dotenv.config();
 
+const isProduction = process.env.ENV === "production";
+
 app.disable("x-powered-by");
 
 app.use(express.urlencoded({ extended: false }));
 
-app.use(express.static("public", { maxAge: "3d" }));
+app.use(express.static("public", { maxAge: isProduction ? "3d" : 0 }));
 
 app.set("view engine", "ejs");
 app.set("trust proxy", true);
@@ -89,7 +91,7 @@ app.use((req, res) => {
   res.status(404).render("404");
 });
 
-const PORT = process.env.ENV == "production" ? process.env.PORT : 8000;
+const PORT = isProduction ? process.env.PORT : 8000;
 
 app.listen(PORT, (err) => {
   if (err) {

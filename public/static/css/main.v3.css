@@ -578,6 +578,7 @@ body#container1 {
   min-height: 3rem;
   border-color: #d6deea;
   border-radius: 0.8rem;
+  box-shadow: 0 5px 14px rgba(32, 54, 83, 0.08);
   font-size: 1.05rem;
   font-weight: 650;
   appearance: textfield;
@@ -593,7 +594,9 @@ body#container1 {
 #number:focus,
 .minput:focus {
   border-color: #1687d4;
-  box-shadow: 0 0 0 0.22rem rgba(22, 135, 212, 0.15);
+  box-shadow:
+    0 0 0 0.22rem rgba(22, 135, 212, 0.15),
+    0 5px 14px rgba(32, 54, 83, 0.1);
 }
 
 .content > .col-3 {
@@ -611,6 +614,7 @@ body#container1 {
   border-radius: 999px;
   background: #f7f9fc;
   color: #59677d;
+  box-shadow: 0 3px 8px rgba(32, 54, 83, 0.08);
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -651,11 +655,37 @@ body#container1 {
   border: 0;
   border-radius: 0.8rem;
   background: #0878c9;
-  box-shadow: 0 8px 18px rgba(8, 120, 201, 0.2);
+  box-shadow:
+    0 10px 24px rgba(8, 120, 201, 0.28),
+    0 3px 6px rgba(15, 23, 42, 0.18);
   font-size: 1rem !important;
   width: auto !important;
   font-weight: 700;
   transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.search-progress {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1.25rem);
+  transform: translateY(-50%);
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.45rem;
+  background: #475569;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(51, 65, 85, 0.24);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.search-progress[hidden] {
+  display: none;
 }
 
 .terminate-search {
@@ -693,13 +723,17 @@ body#container1 {
 .bt1:hover {
   transform: translateY(-1px);
   background: #0668ae;
-  box-shadow: 0 10px 22px rgba(8, 120, 201, 0.26);
+  box-shadow:
+    0 12px 28px rgba(8, 120, 201, 0.34),
+    0 4px 8px rgba(15, 23, 42, 0.22);
 }
 
 .bt1.is-running,
 .bt1.is-running:hover {
   background: #198754;
-  box-shadow: 0 8px 18px rgba(25, 135, 84, 0.22);
+  box-shadow:
+    0 10px 24px rgba(25, 135, 84, 0.3),
+    0 3px 6px rgba(15, 23, 42, 0.18);
   cursor: wait;
 }
 
@@ -739,6 +773,7 @@ body#container1 {
   border: 1px solid #dce4ef;
   background: #f7f9fc;
   color: #40516a;
+  box-shadow: 0 4px 10px rgba(32, 54, 83, 0.08);
   font-weight: 650;
 }
 
@@ -766,7 +801,9 @@ body#container1 {
   border: 1px solid #e1e8f1;
   border-radius: 1rem;
   background: #f8fafd;
-  box-shadow: inset 0 1px 0 #fff;
+  box-shadow:
+    0 12px 26px rgba(32, 54, 83, 0.1),
+    inset 0 1px 0 #fff;
 
 }
 
@@ -775,6 +812,7 @@ body#container1 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  padding-right: 2.25rem;
 }
 
 .delay-header > span {
@@ -797,7 +835,28 @@ body#container1 {
 }
 
 .delay-close {
-  flex: 0 0 auto;
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  background-color: transparent;
+  background-size: 1rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.delay-close:hover {
+  opacity: 0.75;
+  transform: scale(1.08);
+}
+
+.delay-close:active {
+  opacity: 0.55;
+  transform: scale(0.96);
 }
 
 .show1,
@@ -876,10 +935,15 @@ body#container1 {
   border-radius: 0.7rem !important;
   font-weight: 650;
   text-align: center;
+  box-shadow:
+    0 6px 14px rgba(32, 54, 83, 0.14),
+    0 2px 4px rgba(15, 23, 42, 0.1);
 }
 
 .btn-group[aria-label="Basic radio toggle button group"] > .btn-check:checked + .btn {
-  box-shadow: 0 0 0 0.16rem rgba(31, 48, 73, 0.1);
+  box-shadow:
+    0 12px 28px rgba(32, 54, 83, 0.28),
+    0 4px 8px rgba(15, 23, 42, 0.18);
 }
 
 .default,
@@ -935,12 +999,14 @@ body#container1 {
   min-height: 2.4rem;
   border-color: #ccd7e5 !important;
   border-radius: 0.65rem;
+  box-shadow: 0 3px 8px rgba(32, 54, 83, 0.08);
 }
 
 .msave {
   min-height: 2.4rem;
   border-radius: 0.65rem;
   font-weight: 650;
+  box-shadow: 0 4px 10px rgba(25, 135, 84, 0.18);
 }
 
 .t1 {
@@ -970,6 +1036,7 @@ body#container1 {
   background: #fff;
   color: #43536b;
   font-size: 0.85rem;
+  box-shadow: 0 5px 12px rgba(32, 54, 83, 0.09);
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -1027,6 +1094,7 @@ body#container1 {
   border: 1px solid #e8edf4;
   border-radius: 0.85rem;
   background: #fbfcfe;
+  box-shadow: 0 5px 14px rgba(32, 54, 83, 0.08);
 }
 
 #exampleModal6 .delay-option > span:last-child {
@@ -1090,6 +1158,7 @@ body#container1 {
   border-radius: 0.7rem;
   background: #0878c9;
   font-weight: 650;
+  box-shadow: 0 4px 10px rgba(8, 120, 201, 0.22);
 }
 
 @media (min-width: 768px) and (max-height: 800px) {
@@ -1369,10 +1438,10 @@ body#container1 {
   }
 
   .delay-close {
-    width: 0.7rem;
-    height: 0.7rem;
-    padding: 0.75rem;
-    background-size: 0.7rem;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    background-size: 1rem;
   }
 
   .delaydiv .delay-header > span {
