@@ -532,6 +532,7 @@
       let country_code = `<%=country_code%>`
       let isMobile = <%= isMobile %>;
       let isAndroid = /Android/i.test(navigator.userAgent);
+      document.body.classList.toggle("is-android", isAndroid);
       let searchValue;
       if(country_code=='US'){
       if(isMobile){

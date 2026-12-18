@@ -112,7 +112,11 @@ function outfocus() {
   tempElement.focus();
 
   default1.style.display = "none";
-  random.style.display = "none";
+  random.style.display =
+    /Android/i.test(navigator.userAgent) &&
+    localStorage.getItem("delaycat") === "random"
+      ? "block"
+      : "none";
   menual.style.display = "none";
 }
 if (localStorage.getItem("delaycat") == null) {

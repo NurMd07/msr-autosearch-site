@@ -1350,6 +1350,12 @@ body#container1 {
     width: 6.5rem;
   }
 
+  body.is-android .search-progress {
+    top: calc(50% - 0.25rem);
+    right: calc(100% + 1rem);
+    font-size: 0.65rem;
+  }
+
   .bt1 {
     min-width: 6.5rem;
   }
